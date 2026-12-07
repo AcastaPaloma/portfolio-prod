@@ -5,8 +5,8 @@ import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { TransparentLoop } from "@/components/transparent-loop";
 import type { Project } from "@/lib/projects";
 
-// An 8 × 12 grid of units. The layout is fixed, so every visit sees the same bento.
-// Projects sits top-right and back-home bottom-left, as always.
+// An 8 × 16 grid of units. The layout is fixed, so every visit sees the same bento.
+// Projects sits top-right and back-home bottom-left, as always. Rows 9 to 12 are one seashore seen through four tiles.
 type Rect = { x: number; y: number; w: number; h: number };
 const PLACE: Record<string, Rect> = {
   rose: { x: 0, y: 0, w: 2, h: 6 },
@@ -17,10 +17,14 @@ const PLACE: Record<string, Rect> = {
   kuangrad: { x: 5, y: 6, w: 3, h: 3 },
   cortesol: { x: 2, y: 3, w: 1, h: 6 },
   genie: { x: 0, y: 6, w: 2, h: 3 },
-  home: { x: 0, y: 9, w: 2, h: 3 },
-  stars: { x: 2, y: 9, w: 2, h: 3 },
-  mvpvp: { x: 4, y: 9, w: 2, h: 3 },
-  allot: { x: 6, y: 9, w: 2, h: 3 },
+  openlatent: { x: 0, y: 9, w: 2, h: 4 },
+  ledog: { x: 2, y: 9, w: 2, h: 4 },
+  diffusion: { x: 4, y: 9, w: 2, h: 4 },
+  "pseudo-jepa": { x: 6, y: 9, w: 2, h: 4 },
+  home: { x: 0, y: 13, w: 2, h: 3 },
+  stars: { x: 2, y: 13, w: 2, h: 3 },
+  mvpvp: { x: 4, y: 13, w: 2, h: 3 },
+  allot: { x: 6, y: 13, w: 2, h: 3 },
 };
 
 // The background stays black, so every tile carries its own solid colour. Text flips between black and white to suit it.
@@ -109,15 +113,20 @@ function ProjectTile({ project, id }: { project: Project; id: string }) {
   const external = project.href && !project.href.startsWith("/") ? { target: "_blank", rel: "noreferrer" } : {};
   const Tag = project.href ? "a" : "div";
   const style: CSSProperties = { ...tile(id), ...tileStyle() };
-  return <Tag className="bento-tile bento-project" href={project.href} style={style} {...external}
+  const loop = project.loop;
+  return <Tag className={`bento-tile bento-project${loop ? " bento-project--loop" : ""}`} href={project.href} style={style} {...external}
     onPointerEnter={e => slide(e.currentTarget, true)}
     onPointerLeave={e => slide(e.currentTarget, false)}
     onFocus={e => slide(e.currentTarget, true)}
     onBlur={e => slide(e.currentTarget, false)}>
 
-    <span className="bento-face bento-name"><FitText>{project.title}</FitText></span>
+    {/* The animation stays put while the label and description slide over it. */}
+    {loop && <span className="bento-shore" aria-hidden="true"><TransparentLoop className="bento-loop" name="" src={loop.src} smallSrc={loop.smallSrc} poster={loop.poster} width={loop.width} height={loop.height} /></span>}
+    {loop
+      ? <span className="bento-face bento-name bento-label">{project.title}</span>
+      : <span className="bento-face bento-name"><FitText>{project.title}</FitText></span>}
     <span className="bento-face bento-detail-pane">
-      <img src={project.image} alt="" loading="lazy" decoding="async" />
+      {project.image && <img src={project.image} alt="" loading="lazy" decoding="async" />}
       <span className="bento-detail"><span className="bento-detail-title">{project.title}</span><span className="bento-detail-desc">{project.desc}</span></span>
     </span>
   </Tag>;
@@ -138,6 +147,10 @@ export function ProjectsBento({ projects, rose }: { projects: Project[]; rose: s
     <ProjectTile project={byId("genie")} id="genie" />
     <ProjectTile project={byId("pi")} id="pi" />
     <ProjectTile project={byId("kuangrad")} id="kuangrad" />
+    <ProjectTile project={byId("openlatent")} id="openlatent" />
+    <ProjectTile project={byId("ledog")} id="ledog" />
+    <ProjectTile project={byId("diffusion")} id="diffusion" />
+    <ProjectTile project={byId("pseudo-jepa")} id="pseudo-jepa" />
     <ProjectTile project={byId("among-the-stars")} id="stars" />
     <ProjectTile project={byId("quantum")} id="quantum" />
     <ProjectTile project={byId("allot")} id="allot" />

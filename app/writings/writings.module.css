@@ -264,3 +264,24 @@
     margin-left: .75rem;
   }
 }
+
+/* A trailer-only page: the video fills as much of the viewport as a 16:9 frame can, centred, with no other content. */
+.page:has(.trailerPage) {
+  padding-bottom: 0;
+}
+
+.trailerPage {
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100svh;
+  margin-inline: calc(50% - 50vw);
+}
+
+.trailer {
+  display: block;
+  width: min(100vw - 2rem, (100svh - 2rem) * 16 / 9);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}

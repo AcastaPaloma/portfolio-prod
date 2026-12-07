@@ -75,3 +75,13 @@ The subsequent October 7 refinement adds a clipped pink tint to the light side o
 The latest October 7 simplification keeps only the dark grayscale presentation across the viewport. The pink tint and slider are removed. Morgan uses the black-background half of its existing paired Bloop video and the black still poster.
 
 The final October 7 publication removes every visible play/pause button at the owner’s request, including the background, minifigure, helmet, and handwriting. Automatic playback, offscreen/hidden-tab pausing, reduced-motion stills, and poster fallbacks remain.
+
+# Seashore tiles on /projects — December 2026
+
+The OpenLatent, Le Dog, Pixel Art Diffusion and pseudo-jepa tiles share one seashore, cut into four windows that sit side by side in rows 9 to 12 of the bento.
+
+- Footage: [Boats floating at the tropical seashore](https://mixkit.co/free-stock-video/boats-floating-at-the-tropical-seashore-11133/) by TravelTelly on Mixkit (clip 11133, 1280×720, 60 fps, 15.85 s), under the [Mixkit free video licence](https://mixkit.co/license/#videoFree): commercial use, no attribution required.
+- Loop: the camera's slow drift (up to 13 px) is removed by sub-pixel phase correlation against the first frame. Played at 0.75× speed, the clip becomes a 12 s loop at 24 fps whose first 4 s dissolve out of its own continuation, so frame 287 runs straight into frame 0. A 1232×420 strip (rows 190–610, 24 px trimmed each side) keeps the clouds, both long-tail boats, the karst island and the shoreline. Saturation ×1.8, contrast ×1.06, gamma 1.1.
+- Effect: [Cribrum](https://cribrum.tiiny.site/) v4, run from its own single-file export, on each half of the strip. Canvas matches the source at 2160 px long side (2160×1472); Sample effect, square grid, 8 px cells, diamond shapes in source colour on a #000 background; signal from luma with levels high 0.82, gamma 0.6, temporal smoothing 0; size from signal, min scale 0, max scale 1.35, curve 1; MP4 frame by frame, 24 fps, 12 s, 32 Mbps.
+- Cribrum seeks its source to i/24 s for frame i, and rounding put every third seek on the previous frame. Its input was therefore re-timed to 48 fps as f0, f1, f1, f2, f2, …, all-intra, so each seek lands mid-frame.
+- Tiles: each 1080×1472 quarter is scaled to 540×736 (4 px cells). `shore-N.mp4` is H.264 CRF 23, `shore-N-small.mp4` CRF 28, and `shore-N-poster.webp` is the first frame. N runs left to right.

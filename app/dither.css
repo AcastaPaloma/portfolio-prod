@@ -164,7 +164,7 @@
 
 /* /projects: a fixed bento. Hairlines cut the whole screen; each tile filters the background behind it. */
 .projects-page{padding:0}
-.bento{--line:rgb(255 255 255 / 92%);position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(12,7rem);width:100%;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.bento{--line:rgb(255 255 255 / 92%);position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(16,7rem);width:100%;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .bento-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;min-height:0;text-decoration:none;color:#fff}
 .bento-tile::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;box-shadow:inset -1px 0 0 var(--line),inset 0 -1px 0 var(--line)}
 .bento-wash{position:absolute;inset:0;z-index:2;mix-blend-mode:multiply;pointer-events:none}
@@ -189,6 +189,11 @@
 .bento-loop{position:absolute;inset:0;z-index:0;width:100%!important;height:100%!important;aspect-ratio:auto!important}
 .bento-loop .loop-art img,.bento-loop .loop-art canvas{object-fit:contain}
 .bento-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050505}
+/* Seashore tiles: the loop fills the tile and stays put; the label and the description slide over it. */
+.bento-shore{position:absolute;inset:0;z-index:2}
+.bento-shore .loop-art img,.bento-shore .loop-art canvas{object-fit:cover}
+.bento-label{display:flex;align-items:flex-end;padding:1rem 1.2rem;font-size:clamp(1.25rem,1.75vw,1.8rem);line-height:1.1;letter-spacing:-.01em;text-shadow:0 1px 3px rgb(0 0 0 / 85%),0 0 18px rgb(0 0 0 / 70%)}
+.bento-project--loop .bento-detail-pane{background:transparent}
 .bento-helmet{container-type:size}
 .bento-helmet .bento-loop{top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(80cqw,calc(80cqh * 544 / 708))!important;height:auto!important;aspect-ratio:544/708!important}
 @media (max-width:48rem){
