@@ -265,23 +265,20 @@
   }
 }
 
-/* A trailer-only page: the video fills as much of the viewport as a 16:9 frame can, centred, with no other content. */
-.page:has(.trailerPage) {
-  padding-bottom: 0;
+/* A write-up whose text is still to come: the trailer leads, at the width of the text column's banner. */
+.heroVideo {
+  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
 }
 
-.trailerPage {
-  display: grid;
-  place-items: center;
-  width: 100vw;
-  height: 100svh;
-  margin-inline: calc(50% - 50vw);
-}
-
-.trailer {
+.heroVideo video {
   display: block;
-  width: min(100vw - 2rem, (100svh - 2rem) * 16 / 9);
+  width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   background: #000;
+}
+
+.page .comingSoon {
+  color: #aaa;
+  font-style: italic;
 }
