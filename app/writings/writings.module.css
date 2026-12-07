@@ -264,3 +264,21 @@
     margin-left: .75rem;
   }
 }
+
+/* A write-up whose text is still to come: the trailer leads, at the width of the text column's banner. */
+.heroVideo {
+  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.heroVideo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.page .comingSoon {
+  color: #aaa;
+  font-style: italic;
+}

@@ -75,3 +75,23 @@ The subsequent October 7 refinement adds a clipped pink tint to the light side o
 The latest October 7 simplification keeps only the dark grayscale presentation across the viewport. The pink tint and slider are removed. Morgan uses the black-background half of its existing paired Bloop video and the black still poster.
 
 The final October 7 publication removes every visible play/pause button at the owner’s request, including the background, minifigure, helmet, and handwriting. Automatic playback, offscreen/hidden-tab pausing, reduced-motion stills, and poster fallbacks remain.
+
+# Ambient loops on /projects — December 2026
+
+Two full-bleed ambient tiles sit in the bento beside the rose and the helmet: a seashore and Gipsy Danger from *Pacific Rim*. Both are dithered in [Cribrum](https://cribrum.tiiny.site/) v4, run from its own single-file export, with the same look: Sample effect, square grid, 6 px cells, diamond shapes only, in source colour on a #000 background; signal from luma, levels high 0.82, gamma 0.6, temporal smoothing 0; size from signal, min scale 0, max scale 1.35, size curve 1, signal cutoff 0.02; MP4 rendered frame by frame at 24 fps, 32 Mbps. The site's loop shader turns the black between diamonds transparent.
+
+Cribrum seeks its source to i/24 s for frame i, and rounding put every third seek on the previous frame. Each input is therefore re-timed to 48 fps as f0, f1, f1, f2, f2, …, all-intra, so every seek lands inside the intended frame. Both renders were checked frame by frame: no repeated frames apart from the Jaeger's eased turnarounds.
+
+## Seashore
+
+- Footage: [Boats floating at the tropical seashore](https://mixkit.co/free-stock-video/boats-floating-at-the-tropical-seashore-11133/) by TravelTelly on Mixkit (clip 11133, 1280×720, 60 fps, 15.85 s), under the [Mixkit free video licence](https://mixkit.co/license/#videoFree): commercial use, no attribution required.
+- Loop: the camera's slow drift (up to 13 px) is removed by sub-pixel phase correlation against the first frame. Played at 0.75× speed, the clip becomes a 12 s loop at 24 fps whose first 4 s dissolve out of its own continuation, so frame 287 runs straight into frame 0. A strip from rows 190–610 keeps the clouds, both long-tail boats, the karst island and the shoreline, then is cropped to 1126×420 (2.68:1) for the tile. Saturation ×1.8, contrast ×1.06, gamma 1.1.
+- Cribrum canvas: 1920×716 (long side 1920), Duration 12 s.
+- Outputs: `shore.mp4` (1920×716, H.264 CRF 26), `shore-small.mp4` (960×358, CRF 24) and `shore-poster.webp` (first frame).
+
+## Gipsy Danger (Pacific Rim)
+
+- Footage: Legendary Entertainment's own GIF of Gipsy Danger walking through Hong Kong at night, from *Pacific Rim* (2013), on its Giphy channel ([tB7z9pzUN0rDXjTC3U](https://giphy.com/gifs/LegendaryEntertainment-tB7z9pzUN0rDXjTC3U), 480×270, 15 fps, 63 frames, one continuous shot). The film and its imagery belong to Legendary Pictures and Warner Bros. This is a short, heavily transformed ambient loop, used without a licence beyond Giphy's sharing.
+- Loop: motion-compensated interpolation to 60 fps (ffmpeg `minterpolate`, MCI, bidirectional). Source frames 16–38, where the whole Jaeger is in frame, are swept forward and back on a cosine, eight seconds per cycle at 24 fps (192 frames). Velocity is zero at both turnarounds, so there is no cut and no bounce. A 434×270 window (1.607:1) is scaled to 1440×896, then graded: gamma 0.5, local contrast ×1.2 against a 40 px blur, saturation ×1.4, so the dark hull separates from the haze.
+- Cribrum canvas: 1440×896 (long side 1440), Duration 8 s.
+- Outputs: `jaeger.mp4` (1440×896, H.264 CRF 23), `jaeger-small.mp4` (720×448, CRF 24) and `jaeger-poster.webp` (first frame).

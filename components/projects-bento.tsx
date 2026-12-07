@@ -5,8 +5,9 @@ import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { TransparentLoop } from "@/components/transparent-loop";
 import type { Project } from "@/lib/projects";
 
-// An 8 × 12 grid of units. The layout is fixed, so every visit sees the same bento.
-// Projects sits top-right and back-home bottom-left, as always.
+// An 8 × 19 grid of units. The layout is fixed, so every visit sees the same bento.
+// Projects sits top-right and back-home bottom-left, as always. The four ambient loops (rose, helmet, Jaeger, seashore)
+// zig-zag down the page, and no two neighbouring tiles share both edges.
 type Rect = { x: number; y: number; w: number; h: number };
 const PLACE: Record<string, Rect> = {
   rose: { x: 0, y: 0, w: 2, h: 6 },
@@ -17,11 +18,30 @@ const PLACE: Record<string, Rect> = {
   kuangrad: { x: 5, y: 6, w: 3, h: 3 },
   cortesol: { x: 2, y: 3, w: 1, h: 6 },
   genie: { x: 0, y: 6, w: 2, h: 3 },
-  home: { x: 0, y: 9, w: 2, h: 3 },
-  stars: { x: 2, y: 9, w: 2, h: 3 },
-  mvpvp: { x: 4, y: 9, w: 2, h: 3 },
-  allot: { x: 6, y: 9, w: 2, h: 3 },
+  "pseudo-jepa": { x: 0, y: 9, w: 4, h: 2 },
+  jaeger: { x: 4, y: 9, w: 4, h: 4 },
+  ledog: { x: 0, y: 11, w: 2, h: 2 },
+  openlatent: { x: 2, y: 11, w: 2, h: 2 },
+  shore: { x: 0, y: 13, w: 5, h: 3 },
+  diffusion: { x: 5, y: 13, w: 3, h: 3 },
+  home: { x: 0, y: 16, w: 2, h: 3 },
+  stars: { x: 2, y: 16, w: 2, h: 3 },
+  mvpvp: { x: 4, y: 16, w: 2, h: 3 },
+  allot: { x: 6, y: 16, w: 2, h: 3 },
 };
+
+// Full-bleed ambient loops: Cribrum diamonds on black, which the loop's shader turns transparent.
+const AMBIENT = {
+  jaeger: { name: "Gipsy Danger walking through Hong Kong at night, in coloured diamonds", src: "/animation/jaeger.mp4", smallSrc: "/animation/jaeger-small.mp4", poster: "/animation/jaeger-poster.webp", width: 1440, height: 896, mobileRatio: "1440/896" },
+  shore: { name: "Two long-tail boats moored off a tropical beach, in coloured diamonds", src: "/animation/shore.mp4", smallSrc: "/animation/shore-small.mp4", poster: "/animation/shore-poster.webp", width: 1920, height: 716, mobileRatio: "2/1" },
+};
+
+function AmbientTile({ id }: { id: keyof typeof AMBIENT }) {
+  const { mobileRatio, ...loop } = AMBIENT[id];
+  return <div className="bento-tile bento-media bento-ambient" style={{ ...tile(id), ...tileStyle(), "--mobile-ratio": mobileRatio } as CSSProperties}>
+    <TransparentLoop className="bento-loop" {...loop} />
+  </div>;
+}
 
 // The background stays black, so every tile carries its own solid colour. Text flips between black and white to suit it.
 // Only Projects and back-home carry colour. They invert the background behind them and tint it pink.
@@ -117,7 +137,7 @@ function ProjectTile({ project, id }: { project: Project; id: string }) {
 
     <span className="bento-face bento-name"><FitText>{project.title}</FitText></span>
     <span className="bento-face bento-detail-pane">
-      <img src={project.image} alt="" loading="lazy" decoding="async" />
+      {project.image && <img src={project.image} alt="" loading="lazy" decoding="async" />}
       <span className="bento-detail"><span className="bento-detail-title">{project.title}</span><span className="bento-detail-desc">{project.desc}</span></span>
     </span>
   </Tag>;
@@ -138,6 +158,12 @@ export function ProjectsBento({ projects, rose }: { projects: Project[]; rose: s
     <ProjectTile project={byId("genie")} id="genie" />
     <ProjectTile project={byId("pi")} id="pi" />
     <ProjectTile project={byId("kuangrad")} id="kuangrad" />
+    <ProjectTile project={byId("pseudo-jepa")} id="pseudo-jepa" />
+    <AmbientTile id="jaeger" />
+    <ProjectTile project={byId("ledog")} id="ledog" />
+    <ProjectTile project={byId("openlatent")} id="openlatent" />
+    <AmbientTile id="shore" />
+    <ProjectTile project={byId("diffusion")} id="diffusion" />
     <ProjectTile project={byId("among-the-stars")} id="stars" />
     <ProjectTile project={byId("quantum")} id="quantum" />
     <ProjectTile project={byId("allot")} id="allot" />
