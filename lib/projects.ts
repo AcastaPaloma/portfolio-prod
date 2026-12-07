@@ -17,8 +17,8 @@ export const projects: Project[] = [
   { slug: "allot", title: "Allot", href: "https://github.com/fiona-cai/ampitup", image: "/work/allot.jpg", desc: "Hackathon winner. Calendar and event-based budgets for companies." },
   { slug: "cortesol", title: "Cortesol", href: "https://cortesol.onrender.com/", image: "/work/cortesol-tall.jpg", desc: "Critical thinking over a knowledge graph." },
   { slug: "mvpvp", title: "MvPVP", href: "https://github.com/AcastaPaloma/MvPvP", image: "/work/mvpvp.jpg", desc: "Competitive vibe coding. Build an MVP in five minutes." },
-  { slug: "openlatent", title: "OpenLatent", href: "https://github.com/AcastaPaloma/openlatent", desc: "Deterministic privacy scoring for learned latents: how much patient identity an encoder still leaks." },
-  { slug: "ledog", title: "Le Dog", href: "/writings/ledog", desc: "Minecraft wolves that act like real dogs, and dogs you train with treats." },
-  { slug: "diffusion", title: "Pixel Art Diffusion", href: "https://github.com/AcastaPaloma/diffusion", desc: "A prompt-to-image pixel art generator, trained, then fixed by hand commit by commit." },
-  { slug: "pseudo-jepa", title: "pseudo-jepa", href: "/pseudo-jepa/", desc: "A photo–caption model built from scratch in PyTorch, followed through one real forward pass." },
+  { slug: "openlatent", title: "OpenLatent", href: "https://github.com/AcastaPaloma/openlatent", image: "/work/openlatent.jpg", desc: "Deterministic privacy scoring for learned latents: how much patient identity an encoder still leaks." },
+  { slug: "ledog", title: "Le Dog", href: "/writings/ledog", image: "/work/ledog.jpg", desc: "Minecraft wolves that act like real dogs, and dogs you train with treats." },
+  { slug: "diffusion", title: "Pixel Art Diffusion", href: "https://github.com/AcastaPaloma/diffusion", image: "/work/diffusion.jpg", desc: "A prompt-to-image pixel art generator, trained, then fixed by hand commit by commit." },
+  { slug: "pseudo-jepa", title: "pseudo-jepa", href: "/pseudo-jepa/", image: "/work/pseudo-jepa.jpg", desc: "A photo–caption model built from scratch in PyTorch, followed through one real forward pass." },
 ];

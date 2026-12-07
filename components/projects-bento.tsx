@@ -6,9 +6,8 @@ import { TransparentLoop } from "@/components/transparent-loop";
 import type { Project } from "@/lib/projects";
 
 // An 8 × 18 grid of units. The layout is fixed, so every visit sees the same bento.
-// Projects sits top-right and back-home bottom-left, as always. The ambient loops step down the page from the rose
-// (top left) through the helmet to the seashore, which closes the page beside back-home. No row of tiles lines up
-// with the row above it.
+// Projects sits top-right and back-home bottom-left, as always. The ambient loops step down the page on a diagonal:
+// the rose top left, the helmet in the middle, the seashore lower right with a row of projects beneath it.
 type Rect = { x: number; y: number; w: number; h: number };
 const PLACE: Record<string, Rect> = {
   rose: { x: 0, y: 0, w: 2, h: 6 },
@@ -19,15 +18,15 @@ const PLACE: Record<string, Rect> = {
   kuangrad: { x: 5, y: 6, w: 3, h: 3 },
   cortesol: { x: 2, y: 3, w: 1, h: 6 },
   genie: { x: 0, y: 6, w: 2, h: 3 },
-  openlatent: { x: 0, y: 9, w: 4, h: 2 },
-  stars: { x: 4, y: 9, w: 2, h: 6 },
-  "pseudo-jepa": { x: 6, y: 9, w: 2, h: 3 },
-  ledog: { x: 0, y: 11, w: 2, h: 2 },
-  diffusion: { x: 2, y: 11, w: 2, h: 4 },
-  allot: { x: 6, y: 12, w: 2, h: 3 },
-  mvpvp: { x: 0, y: 13, w: 2, h: 2 },
+  "pseudo-jepa": { x: 0, y: 9, w: 3, h: 2 },
+  openlatent: { x: 3, y: 9, w: 3, h: 3 },
+  ledog: { x: 6, y: 9, w: 2, h: 3 },
+  diffusion: { x: 0, y: 11, w: 3, h: 4 },
+  shore: { x: 3, y: 12, w: 5, h: 3 },
   home: { x: 0, y: 15, w: 2, h: 3 },
-  shore: { x: 2, y: 15, w: 6, h: 3 },
+  stars: { x: 2, y: 15, w: 2, h: 3 },
+  mvpvp: { x: 4, y: 15, w: 2, h: 3 },
+  allot: { x: 6, y: 15, w: 2, h: 3 },
 };
 
 // Full-bleed ambient loops: Cribrum diamonds on black, which the loop's shader turns transparent.
@@ -161,12 +160,11 @@ export function ProjectsBento({ projects, rose }: { projects: Project[]; rose: s
     <ProjectTile project={byId("pseudo-jepa")} id="pseudo-jepa" />
     <ProjectTile project={byId("ledog")} id="ledog" />
     <ProjectTile project={byId("diffusion")} id="diffusion" />
+    <AmbientTile id="shore" />
     <ProjectTile project={byId("among-the-stars")} id="stars" />
     <ProjectTile project={byId("quantum")} id="quantum" />
     <ProjectTile project={byId("allot")} id="allot" />
     <ProjectTile project={byId("cortesol")} id="cortesol" />
     <ProjectTile project={byId("mvpvp")} id="mvpvp" />
-    {/* Last in the markup so the stacked phone layout also ends on the sea, just before back-home. */}
-    <AmbientTile id="shore" />
   </div>;
 }
