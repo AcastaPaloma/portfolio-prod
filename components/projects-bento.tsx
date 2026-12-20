@@ -128,7 +128,9 @@ function ProjectTile({ project, id }: { project: Project; id: string }) {
   const external = project.href && !project.href.startsWith("/") ? { target: "_blank", rel: "noreferrer" } : {};
   const Tag = project.href ? "a" : "div";
   const style: CSSProperties = { ...tile(id), ...tileStyle() };
-  return <Tag className="bento-tile bento-project" href={project.href} style={style} {...external}
+  // A one-column tower (Cortesol) sets its name sideways, so the word fills the height.
+  const tower = PLACE[id].h >= PLACE[id].w * 4;
+  return <Tag className={`bento-tile bento-project${tower ? " bento-tower" : ""}`} href={project.href} style={style} {...external}
     onPointerEnter={e => slide(e.currentTarget, true)}
     onPointerLeave={e => slide(e.currentTarget, false)}
     onFocus={e => slide(e.currentTarget, true)}
