@@ -176,8 +176,8 @@
 .bento-home .bento-fit{text-align:left;padding-bottom:1.2rem}
 .bento-home{justify-content:flex-end}
 .bento-project{cursor:pointer}
-/* The sideways name in a one-column tower. Its line box is wider than its letters, so it may overhang the tile. */
-@media (min-width:48.01rem){.bento-tower .bento-name .bento-fit{inset:0 -12%;display:grid;align-content:safe center;writing-mode:vertical-rl;line-height:.8;padding:1.1rem 0;text-align:center;white-space:nowrap}}
+/* The sideways name in a one-column tower, read from bottom to top. Its line box is wider than its letters, so it may overhang the tile. */
+@media (min-width:48.01rem){.bento-tower .bento-name .bento-fit{inset:0 -12%;display:grid;align-content:safe center;writing-mode:vertical-rl;rotate:180deg;line-height:.8;padding:1.1rem 0;text-align:center;white-space:nowrap}}
 .bento-face{position:absolute;inset:0;transition:transform .8s cubic-bezier(.7,0,.2,1)}
 .bento-detail-pane{transform:translate(var(--from-x,0),var(--from-y,100%));background:#050505}
 .bento-detail-pane img{display:block;width:100%;height:100%;object-fit:contain;background:#050505}
