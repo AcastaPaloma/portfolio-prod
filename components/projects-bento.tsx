@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { ShiningDither } from "@/components/shining-dither";
 import { TransparentLoop } from "@/components/transparent-loop";
 import type { Project } from "@/lib/projects";
 
-// An 8 × 18 grid of units. The layout is fixed, so every visit sees the same bento.
-// Projects sits top-right and back-home bottom-left, as always. The ambient loops step down the page on a diagonal:
-// the rose top left, the helmet in the middle, the seashore lower right with a row of projects beneath it.
+// An 8 × 21 grid of units. The layout is fixed, so every visit sees the same bento.
+// Projects sits top-right and back-home bottom-left, as always. The four picture tiles zig-zag down the page: the rose
+// left, the helmet middle, the nebula left under Inverse Kinematics, the seashore right. The nebula keeps two clear
+// rows from the helmet above it and the seashore below.
 type Rect = { x: number; y: number; w: number; h: number };
 const PLACE: Record<string, Rect> = {
   rose: { x: 0, y: 0, w: 2, h: 6 },
@@ -18,16 +20,17 @@ const PLACE: Record<string, Rect> = {
   kuangrad: { x: 5, y: 6, w: 3, h: 3 },
   cortesol: { x: 2, y: 3, w: 1, h: 6 },
   genie: { x: 0, y: 6, w: 2, h: 3 },
-  "pseudo-jepa": { x: 0, y: 9, w: 3, h: 2 },
+  "inverse-kinematics": { x: 0, y: 9, w: 3, h: 2 },
   openlatent: { x: 3, y: 9, w: 3, h: 3 },
-  ledog: { x: 6, y: 9, w: 2, h: 3 },
-  "inverse-kinematics": { x: 0, y: 11, w: 3, h: 2 },
-  diffusion: { x: 0, y: 13, w: 3, h: 2 },
-  shore: { x: 3, y: 12, w: 5, h: 3 },
-  home: { x: 0, y: 15, w: 2, h: 3 },
-  stars: { x: 2, y: 15, w: 2, h: 3 },
-  mvpvp: { x: 4, y: 15, w: 2, h: 3 },
-  allot: { x: 6, y: 15, w: 2, h: 3 },
+  ledog: { x: 6, y: 9, w: 2, h: 4 },
+  nebula: { x: 0, y: 11, w: 3, h: 3 },
+  diffusion: { x: 3, y: 12, w: 3, h: 4 },
+  "pseudo-jepa": { x: 6, y: 13, w: 2, h: 3 },
+  stars: { x: 0, y: 14, w: 3, h: 5 },
+  shore: { x: 3, y: 16, w: 5, h: 3 },
+  home: { x: 0, y: 19, w: 2, h: 2 },
+  mvpvp: { x: 2, y: 19, w: 3, h: 2 },
+  allot: { x: 5, y: 19, w: 3, h: 2 },
 };
 
 // Full-bleed ambient loops: Cribrum diamonds on black, which the loop's shader turns transparent.
@@ -39,6 +42,13 @@ function AmbientTile({ id }: { id: keyof typeof AMBIENT }) {
   const { mobileRatio, ...loop } = AMBIENT[id];
   return <div className="bento-tile bento-media bento-ambient" style={{ ...tile(id), ...tileStyle(), "--mobile-ratio": mobileRatio } as CSSProperties}>
     <TransparentLoop className="bento-loop" {...loop} />
+  </div>;
+}
+
+// A still, not a loop: its diamonds light up at random in the browser.
+function NebulaTile() {
+  return <div className="bento-tile bento-media bento-ambient" style={{ ...tile("nebula"), ...tileStyle(), "--mobile-ratio": "3/2" } as CSSProperties}>
+    <ShiningDither className="bento-loop" name="The Cosmic Cliffs of the Carina Nebula, in coloured diamonds that catch the light" src="/animation/nebula.webp" width={1440} height={896} cols={135} rows={84} />
   </div>;
 }
 
@@ -160,12 +170,13 @@ export function ProjectsBento({ projects, rose }: { projects: Project[]; rose: s
     <ProjectTile project={byId("pi")} id="pi" />
     <ProjectTile project={byId("kuangrad")} id="kuangrad" />
     <ProjectTile project={byId("openlatent")} id="openlatent" />
+    <ProjectTile project={byId("inverse-kinematics")} id="inverse-kinematics" />
+    <NebulaTile />
+    <ProjectTile project={byId("among-the-stars")} id="stars" />
     <ProjectTile project={byId("pseudo-jepa")} id="pseudo-jepa" />
     <ProjectTile project={byId("ledog")} id="ledog" />
-    <ProjectTile project={byId("inverse-kinematics")} id="inverse-kinematics" />
     <ProjectTile project={byId("diffusion")} id="diffusion" />
     <AmbientTile id="shore" />
-    <ProjectTile project={byId("among-the-stars")} id="stars" />
     <ProjectTile project={byId("quantum")} id="quantum" />
     <ProjectTile project={byId("allot")} id="allot" />
     <ProjectTile project={byId("cortesol")} id="cortesol" />
