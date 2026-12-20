@@ -34,6 +34,16 @@ export default function WritingsPage() {
 
       <ul className={styles.writingList} aria-label="Writings">
         <li>
+          <a className={styles.writingLink} href="/inverse-kinematics/">
+            <div>
+              <time className={styles.writingDate} dateTime="2026-12-20">Dec 20, 2026</time>
+              <h2>Inverse kinematics, drawn</h2>
+              <p>My Excalidraw of the solver, acted out by an SO-101.</p>
+            </div>
+            <span className={styles.linkArrow} aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
           <a className={styles.writingLink} href="/tricicle/">
             <div>
               <time className={styles.writingDate} dateTime="2026-11-25">Nov 25, 2026</time>

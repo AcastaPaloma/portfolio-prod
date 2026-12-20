@@ -21,7 +21,8 @@ const PLACE: Record<string, Rect> = {
   "pseudo-jepa": { x: 0, y: 9, w: 3, h: 2 },
   openlatent: { x: 3, y: 9, w: 3, h: 3 },
   ledog: { x: 6, y: 9, w: 2, h: 3 },
-  diffusion: { x: 0, y: 11, w: 3, h: 4 },
+  "inverse-kinematics": { x: 0, y: 11, w: 3, h: 2 },
+  diffusion: { x: 0, y: 13, w: 3, h: 2 },
   shore: { x: 3, y: 12, w: 5, h: 3 },
   home: { x: 0, y: 15, w: 2, h: 3 },
   stars: { x: 2, y: 15, w: 2, h: 3 },
@@ -159,6 +160,7 @@ export function ProjectsBento({ projects, rose }: { projects: Project[]; rose: s
     <ProjectTile project={byId("openlatent")} id="openlatent" />
     <ProjectTile project={byId("pseudo-jepa")} id="pseudo-jepa" />
     <ProjectTile project={byId("ledog")} id="ledog" />
+    <ProjectTile project={byId("inverse-kinematics")} id="inverse-kinematics" />
     <ProjectTile project={byId("diffusion")} id="diffusion" />
     <AmbientTile id="shore" />
     <ProjectTile project={byId("among-the-stars")} id="stars" />

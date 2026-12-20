@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
 
-// public/genie, public/pi, public/kuangrad and public/pseudo-jepa hold static write-ups (see scripts/sync-projects.mjs),
+// public/genie, public/pi, public/kuangrad, public/pseudo-jepa and public/inverse-kinematics hold static write-ups (see scripts/sync-projects.mjs),
 // public/privacy holds the static research dashboard and public/tricicle the TRICICLE write-up (both kept in this repo:
 // tricicle's source is writeup/ in a local project with no GitHub repo to sync from). Their pages load assets by
-// relative path, so they must be served from /genie/, /pi/, /kuangrad/, /pseudo-jepa/, /privacy/ and /tricicle/ with
+// relative path, so they must be served from /genie/, /pi/, /kuangrad/, /pseudo-jepa/, /inverse-kinematics/, /privacy/ and /tricicle/ with
 // the trailing slash (proxy.ts adds it). Next's own trailing-slash redirect
 // is turned off and reapplied below for everything else.
-const writeups = ["genie", "pi", "kuangrad", "pseudo-jepa", "privacy", "tricicle"];
+const writeups = ["genie", "pi", "kuangrad", "pseudo-jepa", "inverse-kinematics", "privacy", "tricicle"];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

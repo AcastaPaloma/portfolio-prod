@@ -1,5 +1,5 @@
-// Copies the Genie, π0.7, kuangrad and pseudo-jepa write-ups into public/ so they are served at kuant.space/genie/, /pi/,
-// /kuangrad/ and /pseudo-jepa/.
+// Copies the Genie, π0.7, kuangrad, pseudo-jepa and inverse-kinematics write-ups into public/ so they are served at
+// kuant.space/genie/, /pi/, /kuangrad/, /pseudo-jepa/ and /inverse-kinematics/.
 // Their sources stay in their own repos; this runs before every build. By default it takes a shallow sparse
 // clone of each repo's main branch. `--local` copies from the sibling checkouts in ../../_learn instead, for
 // previewing unpushed edits.
@@ -17,6 +17,8 @@ const projects=[
  {name:'kuangrad',repo:'https://github.com/AcastaPaloma/kuangrad',checkout:'../../_learn/kuangrad',dir:'writeup',skip:['README.md','scripts']},
  // The repo is named kuanjepa on GitHub; the local checkout is _learn/jepa. The reader only, not its export scripts.
  {name:'pseudo-jepa',repo:'https://github.com/AcastaPaloma/kuanjepa',checkout:'../../_learn/jepa',dir:'writeup',skip:['README.md','scripts']},
+ // The Excalidraw drawing and the SO-101 that acts it out.
+ {name:'inverse-kinematics',repo:'https://github.com/AcastaPaloma/inverse-kinematics',checkout:'../../inverse-kinematics',dir:'writeup',skip:['README.md']},
 ];
 const git=args=>execFileSync('git',args,{stdio:['ignore','ignore','inherit']});
 const scratch=await mkdtemp(join(tmpdir(),'portfolio-projects-'));
