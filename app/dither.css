@@ -1,4 +1,4 @@
-.dither-page{--page-gutter:clamp(2.75rem,5vw,3rem);--page-width:60rem;--section-space:clamp(4rem,7vw,5.5rem);position:relative;isolation:isolate;min-height:100svh;overflow:clip;background:#151515;color:#f2f2f2;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:5rem}
+.dither-page{--page-gutter:clamp(2.75rem,5vw,3rem);--page-width:60rem;--section-space:clamp(4rem,7vw,5.5rem);position:relative;isolation:isolate;min-height:100svh;overflow:clip;background:#09090b;color:#f2f2f2;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:5rem}
 .dither-page *,.dither-page *::before,.dither-page *::after{box-sizing:border-box}
 /* The original grayscale dark treatment now fills the whole viewport. */
 .gradient-backdrop{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none;background:#eee}
@@ -7,10 +7,18 @@
 .gradient-backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgb(255 255 255 / 42%),transparent 26%),linear-gradient(180deg,rgb(255 255 255 / 38%),rgb(255 255 255 / 40%) 52%,rgb(255 255 255 / 46%))}
 .gradient-details{position:absolute;z-index:1;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.82}
 /* The dark backdrop treatment preserves foreground photograph and artwork colors. */
-.gradient-shade{position:fixed;z-index:1;inset:0;background:#151515;pointer-events:none}
-@supports ((backdrop-filter:invert(1)) or (-webkit-backdrop-filter:invert(1))){.gradient-shade{background:rgb(21 21 21 / 14%);-webkit-backdrop-filter:invert(1);backdrop-filter:invert(1)}}
+.gradient-shade{position:fixed;z-index:1;inset:0;background:#09090b;pointer-events:none}
+@supports ((backdrop-filter:invert(1)) or (-webkit-backdrop-filter:invert(1))){.gradient-shade{background:rgb(6 6 9 / 44%);-webkit-backdrop-filter:invert(1);backdrop-filter:invert(1)}}
+/* With WebGL2 the backdrop is written out in characters, already dark. The film
+   underneath is then only its source, so the washes and the shade step aside. */
+.gradient-ascii{position:absolute;z-index:2;inset:0;width:100%;height:100%;display:none}
+.gradient-backdrop[data-ascii]{background:#09090b}
+.gradient-backdrop[data-ascii] .gradient-ascii{display:block}
+.gradient-backdrop[data-ascii] .gradient-film{filter:none}
+.gradient-backdrop[data-ascii]::after,.gradient-backdrop[data-ascii] .gradient-details{display:none}
+.gradient-backdrop[data-ascii]+.gradient-shade{display:none}
 .text-layer{position:relative;z-index:3}
-.ink{color:#f2f2f2}
+.ink{color:#f2f2f2;text-shadow:0 1px 2px rgb(8 8 10 / 92%),0 0 10px rgb(8 8 10 / 88%),0 0 22px rgb(8 8 10 / 60%)}
 .ink::selection,.ink ::selection{color:#fff;background:#555}
 .dither-page a{color:inherit;text-decoration-color:#888;text-underline-offset:.2em;text-decoration-thickness:1px}
 .dither-page a:hover{text-decoration-thickness:2px}
@@ -62,6 +70,25 @@
 .loop-art canvas{position:absolute;inset:0}
 .loop-source{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .minifigure-art{width:min(100%,18rem);justify-self:center}
+/* The minifigure stands in front of the garden, and taps pass through it to the pond. */
+.dither-intro .minifigure-art{z-index:3;pointer-events:none}
+@media(min-width:64.01rem){.dither-intro-visual .minifigure-art{align-self:flex-end;margin-right:calc((min(100%,20rem) - min(100%,18rem))/2)}.dither-intro-visual .minifigure-art .loop-art{transform:translateX(1.4%)}}
+/* kuoggle's pond: a little patch of night that fades into the page. It sits above the
+   inverting shade so its colours stay as painted. */
+.pond-garden{position:relative;z-index:2;display:flex;flex-direction:column;grid-column:1/-1;justify-self:center;width:min(100%,26rem);min-width:0;margin-top:1.5rem}
+/* The canvas is larger than the space it takes: the garden fades out in that margin. */
+.pond-garden canvas{display:block;width:118%;max-width:none;margin:-8.28% -9%;height:auto;aspect-ratio:500/460;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pond-garden-caption{position:relative;display:block;width:100%;margin:-1.5rem 0 0;padding:.2rem .5rem;border:0;background:none;font:italic .75rem/1.5 Georgia,"Times New Roman",serif;text-align:center;text-shadow:0 0 6px #000,0 0 12px #000;cursor:pointer}
+.pond-garden-caption:focus-visible{outline:1px solid #999;outline-offset:2px}
+.pond-garden-announce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* kuoggle out on the page, on a little canvas that travels with it. */
+.kuoggle-stage{position:absolute;left:0;top:0;z-index:40;pointer-events:none;will-change:transform}
+@media print{.kuoggle-stage{display:none}}
+.dither-page .pond-garden-announce{margin:0}
+/* Two columns: the pond follows the figure down its column and rises up behind it. */
+@media(min-width:48.01rem) and (max-width:73.74rem){.dither-intro-visual .pond-garden{margin-top:-9rem}}
+/* Wide screens: the pond settles into the bottom-right corner beside the intro. */
+@media(min-width:73.75rem){.dither-intro .pond-garden{--pond:clamp(20rem,min(calc(44vw - 8rem),calc((100svh - 17.5rem) * 1.087)),36rem);position:absolute;width:var(--pond);margin:0;left:min(calc((100vw + 100%) / 2 - var(--pond) + 1rem),calc(100% - 9rem));top:13rem}}
 .dither-work{position:relative;margin-top:clamp(1rem,3vw,2rem)}
 .dither-work>.section-title{padding-top:var(--section-space)}
 .work-grid{position:relative;z-index:3;display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(15.5rem,1fr));grid-template-areas:"genie helmet pi" "stars helmet quantum" "allot cortesol mvpvp";width:100%}
@@ -125,13 +152,14 @@
 @media(max-width:64rem){.github-activity{display:none}.dither-intro-visual{margin-top:0}}
 @media(max-width:48rem){
  .dither-page{font-size:16px;padding-bottom:4rem}
- .dither-intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"identity" "biography" "figure";row-gap:2rem;padding:3.5rem 0 1rem}
+ .dither-intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"identity" "biography" "figure" "pond";row-gap:2rem;padding:3.5rem 0 1rem}
  .dither-intro-copy,.dither-intro-visual{display:contents}
  .dither-intro-body{grid-area:biography}
  .dither-page h1{grid-area:identity;font-size:2rem;margin:0}
  .dither-links{column-gap:1.2rem;row-gap:0;margin-top:1.5rem}
  .dither-links a{min-height:44px;display:inline-flex;align-items:center}
  .minifigure-art{grid-area:figure;width:min(74vw,42svh * 768/1032);align-self:center}
+ .dither-intro .pond-garden{grid-area:pond;margin-top:-9.5rem}
  .work-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:none}
  .work-grid>*{grid-area:auto}
  .work-card{min-height:15rem}

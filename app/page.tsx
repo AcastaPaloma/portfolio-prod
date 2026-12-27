@@ -4,6 +4,7 @@ import { InlineIcon } from "@/components/inline-icon";
 import { getDuolingoProfile } from "@/lib/duolingo";
 import { StreakCard } from "@/components/streak-card";
 import { GitHubActivity } from "@/components/github-activity";
+import { PondGarden } from "@/components/pond-garden";
 import { getGitHubActivity } from "@/lib/github";
 import Image from "next/image";
 import Link from "next/link";
@@ -91,6 +92,7 @@ export default async function Home() {
           <a href="/resume/kuan-yi-wang-resume.pdf"><InlineIcon name="resume"/>résumé</a>
           <a href="https://www.linkedin.com/in/kuan-yi-wang-443871319/"><InlineIcon name="linkedin"/>linkedin</a>
           <a href="https://x.com/kuan_yiii"><InlineIcon name="x"/>twitter</a>
+          <a href={`https://github.com/${github.username}`}><InlineIcon name="code"/>github</a>
           <a href="mailto:ky7wang@uwaterloo.ca"><InlineIcon name="email"/>email</a>
           <a className="booking-link" href={bookingUrl} target="_blank" rel="noreferrer"><InlineIcon name="coffee"/>join me for a workout. or a coffee.</a>
         </nav>
@@ -99,6 +101,7 @@ export default async function Home() {
       <div className="dither-intro-visual">
       <GitHubActivity initial={github}/>
       <TransparentLoop className="minifigure-art" name="minifigure spin" src="/animation/minifigure-spin.mp4" smallSrc="/animation/minifigure-spin-small.mp4" poster="/animation/minifigure-transparent.webp" width={768} height={1032}/>
+      <PondGarden/>
       </div>
     </section>
 
