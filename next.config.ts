@@ -6,7 +6,7 @@ import type { NextConfig } from "next";
 // relative path, so they must be served from /genie/, /pi/, /kuangrad/, /pseudo-jepa/, /inverse-kinematics/, /privacy/ and /tricicle/ with
 // the trailing slash (proxy.ts adds it). Next's own trailing-slash redirect
 // is turned off and reapplied below for everything else.
-const writeups = ["genie", "pi", "kuangrad", "pseudo-jepa", "inverse-kinematics", "privacy", "tricicle"];
+const writeups = ["genie", "pi", "kuangrad", "pseudo-jepa", "inverse-kinematics", "privacy", "tricicle", "diffusion"];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

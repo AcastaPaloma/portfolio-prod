@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diffusion — Experiments Board · Kuan Yi Wang</title>
+    <meta name="description" content="Interactive Excalidraw board of 12 experiments training a 32×32 pixel-art latent flow-matching model from scratch." />
+    <link rel="stylesheet" href="https://esm.sh/@excalidraw/excalidraw@0.18.1/dist/prod/index.css" />
+    <script>
+      window.EXCALIDRAW_ASSET_PATH = "https://esm.sh/@excalidraw/excalidraw@0.18.1/dist/prod/";
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.0.0",
+          "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime",
+          "react-dom": "https://esm.sh/react-dom@19.0.0",
+          "react-dom/client": "https://esm.sh/react-dom@19.0.0/client"
+        }
+      }
+    </script>
+    <style>
+      html, body, #app { height: 100%; margin: 0; background: #ffffff; }
+      #status {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font: italic 16px "Times New Roman", Times, Georgia, serif;
+        color: #666666;
+        background: #ffffff;
+        z-index: 10;
+      }
+      .top-bar {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 7px 14px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid #e2e2e2;
+        backdrop-filter: blur(6px);
+        font: 14px "Times New Roman", Times, Georgia, serif;
+        color: #111111;
+      }
+      .top-bar a {
+        color: #111111;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+        white-space: nowrap;
+      }
+      .top-bar a:hover { color: #666666; }
+      .top-bar .sep { color: #cccccc; user-select: none; }
+      @media (max-width: 540px) {
+        .top-bar { top: auto; bottom: 14px; right: 12px; left: 12px; justify-content: center; font-size: 13px; gap: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="top-bar" aria-label="Diffusion links">
+      <a href="/projects">&larr; projects</a>
+      <span class="sep">&middot;</span>
+      <a href="https://is.gd/sprite32" target="_blank" rel="noopener">try the model &rarr;</a>
+      <span class="sep">&middot;</span>
+      <a href="https://is.gd/sprite32ios" target="_blank" rel="noopener">iphone shortcut</a>
+    </nav>
+    <div id="status">loading experiments canvas&hellip;</div>
+    <div id="app"></div>
+    <script type="module">
+      import React from "react";
+      import { createRoot } from "react-dom/client";
+      import { Excalidraw } from "https://esm.sh/@excalidraw/excalidraw@0.18.1?external=react,react-dom";
+
+      const status = document.getElementById("status");
+      try {
+        const res = await fetch("board.excalidraw", { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const scene = await res.json();
+        const initialData = {
+          elements: scene.elements,
+          files: scene.files,
+          appState: { viewBackgroundColor: scene.appState?.viewBackgroundColor ?? "#ffffff" },
+        };
+        const fit = (api) =>
+          api &&
+          setTimeout(
+            () =>
+              api.scrollToContent(api.getSceneElements(), {
+                fitToViewport: true,
+                viewportZoomFactor: 0.94,
+                animate: false,
+              }),
+            0,
+          );
+        status.remove();
+        createRoot(document.getElementById("app")).render(
+          React.createElement(Excalidraw, {
+            initialData,
+            excalidrawAPI: fit,
+            viewModeEnabled: true,
+            UIOptions: {
+              canvasActions: {
+                loadScene: false,
+                saveToActiveFile: false,
+                export: false,
+                toggleTheme: true,
+              },
+            },
+          }),
+        );
+      } catch (e) {
+        status.textContent = "could not load the board: " + e.message;
+      }
+    </script>
+  </body>
+</html>

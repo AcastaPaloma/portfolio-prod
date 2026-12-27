@@ -13,5 +13,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/genie", "/pi", "/kuangrad", "/pseudo-jepa", "/inverse-kinematics", "/privacy", "/tricicle"],
+  matcher: ["/genie", "/pi", "/kuangrad", "/pseudo-jepa", "/inverse-kinematics", "/privacy", "/tricicle", "/diffusion"],
 };
