@@ -1,11 +1,9 @@
 /**
  * The home page's backdrop, redrawn in characters. The floral film is read one
  * cell at a time, toned the way the page's filters tone it (only darker), and
- * written out in ASCII. The cursor drags letters through it, and the garden
- * spills a little of its light onto the characters round it.
+ * written out in ASCII. The cursor drags letters through it.
  */
-import { atlas, glyph } from "./garden/glyphs";
-import { program, target, texture, type Target } from "./garden/gl";
+import { atlas, glyph, program, target, texture, type Target } from "./ascii-gl";
 import { WAKE_LETTERS, WAKE_RADIUS, wake } from "./pointer-wake";
 
 /** The size of a character cell, in CSS pixels. */
@@ -104,7 +102,6 @@ uniform sampler2D u_cells;
 uniform sampler2D u_atlas;
 uniform vec2 u_canvas;
 uniform vec2 u_cell;
-uniform vec4 u_halo;
 out vec4 o_color;
 ${hash}
 void main() {
@@ -116,13 +113,6 @@ void main() {
   ivec2 local = ivec2(px) - cell * size;
   float ink = texelFetch(u_atlas, ivec2((code % 16) * size.x + local.x, (code / 16) * size.y + local.y), 0).a;
   vec3 color = mix(c.b, c.g, ink) * vec3(0.9, 0.95, 1.08);
-  if (u_halo.z > 0.0) {
-    vec2 q = ((vec2(cell) + 0.5) * u_cell - u_halo.xy) / u_halo.zw;
-    float spill = 1.0 - smoothstep(0.35, 1.5, length(q));
-    // Lantern light toward the upper right of the garden, pond light toward the lower left.
-    vec3 hue = mix(vec3(0.04, 0.2, 0.25), vec3(0.38, 0.2, 0.07), smoothstep(-0.7, 0.9, q.x - q.y));
-    color += hue * spill * spill * (0.1 + ink * 0.8);
-  }
   o_color = vec4(color + (hash(vec3(px, 3.0)) - 0.5) / 255.0, 1.0);
 }`;
 
@@ -133,7 +123,7 @@ export type Point = { x: number; y: number; strength: number };
 export type AsciiField = {
   resize: () => void;
   /** Positions are in CSS pixels. Returns false until the film can be read. */
-  draw: (source: Film, seconds: number, pointer: Point, halo: DOMRect | null) => boolean;
+  draw: (source: Film, seconds: number, pointer: Point) => boolean;
   destroy: () => void;
 };
 
@@ -162,14 +152,14 @@ export function createAsciiField(canvas: HTMLCanvasElement): AsciiField | null {
     cellH = Math.round(CELL_H * dpr);
     grid?.destroy();
     gl.activeTexture(gl.TEXTURE1);
-    grid = target(gl, Math.ceil(width / cellW), Math.ceil(height / cellH), 1, false);
+    grid = target(gl, Math.ceil(width / cellW), Math.ceil(height / cellH));
     gl.bindTexture(gl.TEXTURE_2D, sheet);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, atlas(cellW, cellH, 600));
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, atlas(cellW, cellH));
   };
 
   return {
     resize,
-    draw(source, seconds, pointer, halo) {
+    draw(source, seconds, pointer) {
       const [filmW, filmH] = source instanceof HTMLVideoElement ? [source.videoWidth, source.videoHeight] : [source.naturalWidth, source.naturalHeight];
       if (!grid || !filmW || gl.isContextLost()) return false;
 
@@ -208,16 +198,13 @@ export function createAsciiField(canvas: HTMLCanvasElement): AsciiField | null {
       gl.viewport(0, 0, width, height);
       gl.useProgram(screen.id);
       gl.activeTexture(gl.TEXTURE2);
-      gl.bindTexture(gl.TEXTURE_2D, grid.colors[0]);
+      gl.bindTexture(gl.TEXTURE_2D, grid.color);
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, sheet);
       gl.uniform1i(screen.at("u_cells"), 2);
       gl.uniform1i(screen.at("u_atlas"), 1);
       gl.uniform2f(screen.at("u_canvas"), width, height);
       gl.uniform2f(screen.at("u_cell"), cellW, cellH);
-      // The glow sits low and wide, where the clearing is.
-      if (halo) gl.uniform4f(screen.at("u_halo"), (halo.left + halo.width / 2) * dpr, (halo.top + halo.height * 0.56) * dpr, halo.width * 0.66 * dpr, halo.height * 0.6 * dpr);
-      else gl.uniform4f(screen.at("u_halo"), 0, 0, 0, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       // Unbound so the next pass can render into it again.
       gl.activeTexture(gl.TEXTURE2);

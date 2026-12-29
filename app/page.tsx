@@ -4,7 +4,6 @@ import { InlineIcon } from "@/components/inline-icon";
 import { getDuolingoProfile } from "@/lib/duolingo";
 import { StreakCard } from "@/components/streak-card";
 import { GitHubActivity } from "@/components/github-activity";
-import { PondGarden } from "@/components/pond-garden";
 import { getGitHubActivity } from "@/lib/github";
 import Image from "next/image";
 import Link from "next/link";
@@ -101,7 +100,6 @@ export default async function Home() {
       <div className="dither-intro-visual">
       <GitHubActivity initial={github}/>
       <TransparentLoop className="minifigure-art" name="minifigure spin" src="/animation/minifigure-spin.mp4" smallSrc="/animation/minifigure-spin-small.mp4" poster="/animation/minifigure-transparent.webp" width={768} height={1032}/>
-      <PondGarden/>
       </div>
     </section>
 

@@ -127,9 +127,7 @@ export function GradientBackground() {
       // Until the film has a frame (or if it may not play), its poster stands in.
       const source = film.readyState >= 2 && !reduce.matches ? film : poster;
       if (source === poster && !poster.complete) return;
-      // The garden lights the characters around it.
-      const halo = document.querySelector(".pond-garden canvas")?.getBoundingClientRect() ?? null;
-      ascii.draw(source, elapsed / 1000, pointer, halo);
+      ascii.draw(source, elapsed / 1000, pointer);
     };
 
     // A single frame for the moments when the loop is not running.
